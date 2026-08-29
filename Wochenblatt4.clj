@@ -70,4 +70,38 @@
 
 ; b)
 
+(defn merge-maps [maps]
+  (apply conj maps))
+
+; Braucht man das? -> Nein?
+(defn merge-maps-komplex [maps]
+(reduce (fn [alte-map neue-map] (reduce conj alte-map neue-map)) maps))
+
+(println (merge-maps []))
+(println (merge-maps [{} {}]))
+(println (merge-maps [{:a :b} {:c :d}]))
+(println (merge-maps [{:a :b} {:a :d}]))
+(println (merge-maps [{:a :b} {:a :d} {:d :e}]))
+
 ; c)
+
+(defn deep-conj [m1 m2]
+  (if (and (map? m1) (map? m2))
+    (reduce (fn [acc [k v2]]
+        (let [v1 (get acc k)]
+            (if (and (map? v1) (map? v2))
+                (assoc acc k (deep-conj v1 v2))
+                (assoc acc k v2))))
+      m1
+      m2)
+    (conj m1 m2)
+  )
+)
+
+(defn deep-merge [m1]
+  (if (nil? m1)
+    nil
+    (apply deep-conj m1)))
+    
+(println (deep-merge [{:a {:b :c}} {:a {:e :f}}]))
+(println (deep-merge [{:a {:b :c} :b :c} {:a 3}]))
