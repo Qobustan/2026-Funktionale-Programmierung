@@ -94,9 +94,7 @@
                 (assoc acc k v2))))
       m1
       m2)
-    (conj m1 m2)
-  )
-)
+    (conj m1 m2)))
 
 (defn deep-merge [m1]
   (if (nil? m1)
