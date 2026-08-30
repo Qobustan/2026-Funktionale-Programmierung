@@ -103,3 +103,91 @@
     
 (println (deep-merge [{:a {:b :c}} {:a {:e :f}}]))
 (println (deep-merge [{:a {:b :c} :b :c} {:a 3}]))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(print \newline)
+(println ";;;;;;;;;;;;;;;;;;;;;")
+(println "Aufgabe 4.5")
+(println ";;;;;;;;;;;;;;;;;;;;;")
+(print \newline)
+
+(def person-map
+  {:id 1
+   :name {:first "FirstName" :last "LastName"}
+   :age 25
+   :contacts {:email "email@example.com" :phone "+4912345678901"}
+   :address {:street "Universitaetsstr. 1" :city "Duesseldorf" :state "NRW"}
+   :friends #{2 3 4}})
+   
+(def person-map-other
+  {:id 2
+   :name {:first "FirstName" :last "LastName"}
+   :age 23
+   :contacts {:email "email@example.com" :phone "+4912345678991"}
+   :address {:street "Universitaetsstr. 1" :city "Duesseldorf" :state "SBU"}
+   :friends #{3 4}})
+   
+; a)
+
+(defn full-name [person]
+  (let [name (:name person)]
+    (format "\"%s, %s\"" (:last name) (:first name))))
+
+(println (full-name person-map))
+
+; b)
+
+(defn update-age [person years]
+  (if (nil? years)
+    person
+    (if (<= (+ (:age person) years) 0)
+      person
+      (update person :age + years))))
+  
+(println (update-age person-map 3))
+(println (update-age person-map -3))
+(println (update-age person-map -33))
+(println (update-age person-map nil))
+
+; c)
+
+(defn contact-info [person]
+  (let [con-pers (:contacts person), firla-nam (:name person)]
+    {
+      :email (:email con-pers)
+      :first (:first firla-nam)
+      :last (:last firla-nam)
+      :phone (:phone con-pers)
+    }))
+   
+(println (contact-info person-map))
+
+; d)
+
+(defn filter-by-state [people state]
+  (filter #(=(str (:state (:address %1))) state) people))
+
+(println (filter-by-state (list person-map person-map-other) nil))
+(println (filter-by-state (list person-map person-map-other) "NRW"))
+(println (filter-by-state (list person-map person-map-other) "SBU"))
+(println (filter-by-state (list person-map person-map-other) "DDD"))
+
+; e)
+
+(defn friends-of [people pid]
+  (filter #(contains? (:friends %1) pid) people))
+
+(println (friends-of (list person-map person-map-other) 2))
+(println (friends-of (list person-map person-map-other) nil))
+(println (friends-of (list person-map person-map-other) 3))
+
+; f)
+
+(defn group-by-state [people]
+  (map
+    (fn [temp-map]
+      
+    )
+  temp-map)
+)
