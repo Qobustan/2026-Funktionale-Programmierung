@@ -166,7 +166,7 @@
 ; d)
 
 (defn filter-by-state [people state]
-  (filter #(=(str (:state (:address %1))) state) people))
+  (map full-name (filter #(=(str (:state (:address %1))) state) people)))
 
 (println (filter-by-state (list person-map person-map-other) nil))
 (println (filter-by-state (list person-map person-map-other) "NRW"))
@@ -184,10 +184,41 @@
 
 ; f)
 
-(defn group-by-state [people]
-  (map
-    (fn [temp-map]
+(defn state-map-adder
+  "Speichert die Person in einem State ab oder legt einen Neuen an"
+  [map-actual person]
+  (let [state-candidate (:state (:address person))]
+    (if (contains? map-actual state-candidate)
+      (assoc map-actual state-candidate (conj (get map-actual state-candidate) person))
+      (assoc map-actual state-candidate (vector person)))))
       
-    )
-  temp-map)
-)
+(defn group-by-state
+  "Erstellt eine map, mit states, die Personen sind Vectoren"
+  [people]
+  (reduce state-map-adder {} people))
+  
+(println (group-by-state (list person-map person-map-other)))
+
+; g)
+
+(defn id-unique? [people]
+  (let [ids (map :id people)]
+    (= (count ids) (count (set ids)))))
+
+(defn full-name-unique? [people]
+  (let [names (map #(vector (:first-name %) (:last-name %)) people)]
+    (= (count names) (count (set names)))))
+
+(defn at-least-one-friend? [people]
+  (some #(seq (:friends %)) people))
+  
+(defn all-friends-valid? [people]
+  (let [alle-existierenden-ids (set (map :id people))
+        alle-eingetragenen-freunde (flatten (map :friends people))]
+    (every? #(contains? alle-existierenden-ids %) alle-eingetragenen-freunde)))
+
+(defn valid? [people]
+  (and (id-unique? people) (full-name-unique? people)
+    (all-friends-valid? people) (at-least-one-friend? people)))
+    
+(println (valid? (list person-map person-map-other)))
