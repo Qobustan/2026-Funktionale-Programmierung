@@ -232,7 +232,8 @@
       (.println System/out "Diese Liste ist valide!")
       (.println System/out
                 (str "Die Bedingungen: "
-                     (let [format-str (apply str (take failed-conds-amount (cycle ["%s ,"])))]
+                     (let [format-str (apply str (take failed-conds-amount
+                                      (cycle ["%s ,"])))]
                        (apply format format-str (map key failed-conds)))
                      "wurden verletzt.")))))
 
