@@ -220,5 +220,22 @@
 (defn valid? [people]
   (and (id-unique? people) (full-name-unique? people)
     (all-friends-valid? people) (at-least-one-friend? people)))
-    
+
+(defn valid-print-out [people]
+  (let [conds {"id-unique?" (id-unique? people)
+               "full-name-unique" (full-name-unique? people)
+               "all-friends-valid?" (all-friends-valid? people)
+               "at-least-one-friend?" (at-least-one-friend? people)}
+        failed-conds (filter #(if (peek %1) false true) conds)
+        failed-conds-amount (count failed-conds)]
+    (if (zero? failed-conds-amount)
+      (.println System/out "Diese Liste ist valide!")
+      (.println System/out
+                (str "Die Bedingungen: "
+                     (let [format-str (apply str (take failed-conds-amount (cycle ["%s ,"])))]
+                       (apply format format-str (map key failed-conds)))
+                     "wurden verletzt.")))))
+
+
 (println (valid? (list person-map person-map-other)))
+(valid-print-out (list person-map person-map-other))
