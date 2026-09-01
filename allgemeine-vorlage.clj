@@ -3,6 +3,8 @@
 
 ; Aufgabe 2.1 befindet sich auf der 4clojure-Seite...
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 (println ";;;;;;;;;;;;;;;;;;;;;")
 (println "Aufgabe 2.2")
 (println ";;;;;;;;;;;;;;;;;;;;;")
