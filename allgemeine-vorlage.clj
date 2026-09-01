@@ -25,8 +25,10 @@
 (print \newline)
 
 ; a)
+(println "a)")
 
 ; b)
+(println "b)")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -37,7 +39,10 @@
 (print \newline)
 
 ; a)
+(println "a)")
 
 ; b)
+(println "b)")
 
 ; c)
+(println "c)")
