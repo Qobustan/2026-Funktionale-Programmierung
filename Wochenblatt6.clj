@@ -57,6 +57,52 @@
 (println ";;;;;;;;;;;;;;;;;;;;;")
 (print \newline)
 
+(def g {:nodes #{:a :c :b :d :e},
+        :edges #{[:b :c] [:e :e]
+                 [:c :e] [:a :d]
+                 [:a :e] [:d :b]
+                 [:b :a]}})
+
+; a)
+(println "a)")
+
+(defn dom
+  "Bestimmt alle Knoten, die mindestens eine ausgehende Kante haben"
+  [g]
+  (set (map first (:edges g))))
+
+(println (dom g))
+
+; b)
+(println "b)")
+
+(defn ran
+  "Bestimmt alle Knoten, die mindestens eine eingehende Kante haben"
+  [g]
+  (set (map peek (:edges g)))
+)
+
+(println (ran g))
+
+; c)
+(println "c)")
+
+; c)
+(println "d)")
+
+(defn trc
+  "Bestimmt die transitive, reflexive Closure des Graphen"
+  [g]
+  (let [reflexive (set (filter #(= (:%1 %1)) (:edges g)))]
+    (if (zero? (count reflexive))
+      reflexive
+      
+    )
+  )
+)
+
+(println (trc g))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (print \newline)
