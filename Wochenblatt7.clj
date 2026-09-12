@@ -1,6 +1,8 @@
 (use 'clojure.repl)
 (use 'clojure.walk)
 
+(import java.lang.System)
+
 ; Aufgabe 2.1 befindet sich auf der 4clojure-Seite...
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -52,7 +54,30 @@
 
 (print \newline)
 (println ";;;;;;;;;;;;;;;;;;;;;")
-(println "Aufgabe 2.3")
+(println "Aufgabe 7.2")
+(println ";;;;;;;;;;;;;;;;;;;;;")
+(print \newline)
+
+(defmacro time-it [& body]
+  (let
+    [
+     startt          '[start-time (System/currentTimeMillis)]
+     finisht         '[finish-time (System/currentTimeMillis)]
+     time-computator (list '- 'finish-time 'start-time)
+     print-time      (list 'println (list 'format "Elapsed time: %s" time-computator))
+     inner-let       (list 'let finisht print-time)
+     full-body       (concat body (list inner-let))]
+    
+    (list 'let startt 
+          (cons 'do full-body))))
+
+(time-it (Thread/sleep 1000) (println "Done sleeping"))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(print \newline)
+(println ";;;;;;;;;;;;;;;;;;;;;")
+(println "Aufgabe 7.3")
 (println ";;;;;;;;;;;;;;;;;;;;;")
 (print \newline)
 
@@ -60,7 +85,7 @@
 
 (print \newline)
 (println ";;;;;;;;;;;;;;;;;;;;;")
-(println "Aufgabe 2.4")
+(println "Aufgabe 7.4")
 (println ";;;;;;;;;;;;;;;;;;;;;")
 (print \newline)
 
@@ -74,7 +99,7 @@
 
 (print \newline)
 (println ";;;;;;;;;;;;;;;;;;;;;")
-(println "Aufgabe 2.5")
+(println "Aufgabe 7.5")
 (println ";;;;;;;;;;;;;;;;;;;;;")
 (print \newline)
 
